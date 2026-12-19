@@ -117,11 +117,11 @@ It works with Django, FastAPI, or Litestar, which matters because we use two of 
 
 The usual advice here is to name a vendor. I would rather name the standard, because the vendor is the part you should be able to change.
 
-Both LangGraph and Pydantic AI instrument themselves with OpenTelemetry, so once a graph node opens a span, every model call inside it is already a child. You get one connected trace covering graph transitions and model calls together, rather than the flat list of completions a dashboard usually shows you.
+Pydantic AI instruments itself with OpenTelemetry, and a small wrapper opens a span around every graph node, so every model call made inside a node is already a child of it. You get one connected trace covering graph transitions and model calls together, rather than the flat list of completions a dashboard usually shows you.
 
 What this stack does with those spans is the part I would argue for. They go into a small trace store inside the agent service, which means `/traces` renders a run as the chain of steps it was with **no account, no signup, and no configuration**. That matters more than it sounds. A reference implementation that needs a vendor account before it shows you anything has lost most of its readers at step one, and an on-call engineer at 2am should not need a third party to answer "what did this run do".
 
-Exporting onward is then one environment variable: off, files on disk, an OTLP collector, or both. Any OTLP-speaking backend should work, since that is the point of a standard, and the repo covers that path with a fake collector that checks spans really leave the process with the right endpoint and auth header. Honest limit: that proves the export path, not any particular vendor's ingestion. Langfuse, Jaeger and Grafana are all OTLP endpoints plus a header, but I have verified the path rather than each product.
+Exporting onward is then one environment variable: off, files on disk, an OTLP collector, or both. Any OTLP-speaking backend should work, since that is the point of a standard, and the repo covers that path with a fake collector that checks spans really leave the process with the right endpoint and auth header. Honest limit: that proves the export path, not any particular vendor's ingestion. Langfuse, Jaeger and Grafana are all OTLP endpoints plus a header. I have run it against Langfuse Cloud, which is in [Part 10](/posts/agent-graph-engineering/tracing-a-run/), and not against the other two.
 
 When a user reports that the agent did something strange in production, you want evidence, not a reproduction attempt. This is the piece that gives you evidence, and it is yours.
 
