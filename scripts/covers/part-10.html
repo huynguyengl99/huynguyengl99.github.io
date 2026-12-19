@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./cover.css">
+</head>
+<body class="long">
+  <div>
+    <div class="eyebrow">Agent Graph Engineering &middot; Part 10</div>
+    <h1>Tracing a Run, and What It Cost</h1>
+    <p class="kicker">Not a flat list of completions. The shape of the run, and the bill for it.</p>
+  </div>
+
+  <div class="panel">
+    <div class="stage-label">One user message</div>
+    <div class="tree">
+      <div><span>support.run</span><span>1.84s</span></div>
+      <div class="d1"><span>node: classify</span><span>0.31s</span></div>
+      <div class="d2"><span>model call</span><span>0.28s</span></div>
+      <div class="d1"><span>node: decide</span><span>0.52s</span></div>
+      <div class="d2"><span>model call</span><span>0.49s</span></div>
+      <div class="d1"><span>node: respond</span><span>0.91s</span></div>
+      <div class="total"><span>cost</span><span>$0.0042</span></div>
+    </div>
+  </div>
+
+  <div class="byline">by <b>Huy Nguyen</b> &middot; huynguyengl99.github.io</div>
+</body>
+</html>
